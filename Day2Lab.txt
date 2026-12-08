@@ -1,0 +1,36 @@
+
+Lab1 - package main
+
+import "fmt"
+
+type Emp struct {
+	empno  int
+	ename  string
+	salary float32
+}
+
+type Display interface {
+	print() string
+}
+
+func (emp Emp) print() string {
+	return "in print method "
+}
+
+func main() {
+	e1 := Emp{1, "Saloni", 11.11}
+	// compile time relationship
+	var disp Display
+	disp = e1
+	fmt.Println(disp.print())
+	// rum time relationship
+	var i interface{} = e1
+	s, ok := i.(Display)
+	fmt.Println("S = ", s, " ok", ok)
+	/*
+		var i interface{} = "hello"
+		s, ok := i.(int)
+		fmt.Println("S = ", s, " ok", ok)
+	*/
+}
+
