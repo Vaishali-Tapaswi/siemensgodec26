@@ -1,3 +1,19 @@
+Lab4 - logs (Demo3\Lab4.go
+package main
+
+import (
+	"fmt"
+	"log"
+)
+
+func main() {
+	fmt.Println("starting main ")
+	log.Fatal("in main method ")
+	//logger New 
+	//setOuput (Writer -> inteface )
+	// output.log with log messages
+}
+
 Lab3 - module 
 Create a folder Lab3-properties 
 create Lab3.go 
