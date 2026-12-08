@@ -1,5 +1,5 @@
 Asgn 1 - 
-https://jsonlint.com/datasets/colors
+https://jsonlint.com/datasets/colors.json
 
 1. Json to struct 
 2. Http Client -> 
