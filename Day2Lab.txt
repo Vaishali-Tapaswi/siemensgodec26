@@ -1,3 +1,58 @@
+Lab11 - waitgroup 
+	package main
+	
+	import (
+		"fmt"
+		"math/rand"
+		"sync"
+		"time"
+	)
+	
+	const c = 10
+	
+	var finished string
+	var conti bool
+	
+	func print(str string) {
+	
+		for i := 0; i < c && conti == false; i++ {
+			fmt.Println(str, i)
+			time.Sleep(time.Duration(rand.Intn(10)) * time.Millisecond)
+		}
+	
+		if finished == "" {
+			finished = str
+			conti = true
+		}
+	
+	}
+	
+	func main() {
+		var wg sync.WaitGroup
+		wg.Go(func() { print("Blr") })
+		wg.Go(func() { print("Pune") })
+		wg.Go(func() { print("Delhi") })
+		/*
+			wg.Add(3)
+			go func() {
+				defer wg.Done()
+				print("Blr")
+			}()
+			go func() {
+				defer wg.Done()
+				print("Pune")
+			}()
+			go func() {
+				defer wg.Done()
+				print("Chennai")
+			}()
+		*/
+		wg.Wait()
+		fmt.Println("\n__END OF MAIN__")
+		fmt.Println("\nFinished:", finished)
+	}
+	
+
 Lab10 - mutex 
 package main
 
