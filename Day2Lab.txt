@@ -1,3 +1,26 @@
+Asgn 1 - 
+https://jsonlint.com/datasets/colors
+
+1. Json to struct 
+2. Http Client -> 
+		resp, err := http.Get("http://example.com/")
+		if err
+			show message 
+		else 
+			show response status , StatusCode 
+			Body io.ReadCloser -> 
+			invoke io.ReadAll -> bytearr 
+			json unmarshal
+			show name , r(from rgb and category
+			
+----> create a new folder
+		create mod file 
+		create colors.go (struct + stringer)
+		create main.go -> main 
+		
+		go run . 
+
+
 Lab11 - waitgroup 
 	package main
 	
