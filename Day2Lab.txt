@@ -1,3 +1,56 @@
+Lab10 - mutex 
+package main
+
+import (
+	"fmt"
+	"sync"
+	"time"
+)
+
+type Bank struct {
+	Balance int
+	mux     sync.Mutex
+}
+
+const count = 100
+
+func Deposit(bank *Bank) {
+	for i := 0; i < count; i++ {
+		bank.mux.Lock()
+		bal := bank.Balance
+		bal++
+		time.Sleep(1 * time.Millisecond)
+		bank.Balance = bal
+		bank.mux.Unlock()
+	}
+	fmt.Println("In Deposit - current balance is ", bank.Balance)
+}
+
+func Withdraw(bank *Bank) {
+	for i := 0; i < count; i++ {
+		bank.mux.Lock()
+		bal := bank.Balance
+		bal--
+		time.Sleep(1 * time.Millisecond)
+		bank.Balance = bal
+		bank.mux.Unlock()
+	}
+	fmt.Println("In Withdraw - current balance is ", bank.Balance)
+}
+
+func main() {
+	bank := Bank{}
+	for i := 0; i < 5; i++ {
+		go Deposit(&bank)
+		go Withdraw(&bank)
+	}
+	fmt.Println("Enter a number")
+	in := 0
+	fmt.Scanln(&in)
+	fmt.Println("Balance is main ", bank.Balance)
+
+}
+
 Lab9  - channel 
 package main
 
