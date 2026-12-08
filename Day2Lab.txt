@@ -1,3 +1,47 @@
+Lab5 - create a folder Lab5-json 
+	emp.go 
+		package main
+		
+		import "fmt"
+		
+		type Emp struct {
+			Empno  int     `json:"empno"`
+			Ename  string  `json:"empname"`
+			Salary float32 `json:"sal"`
+		}
+		
+		func (emp Emp) String() string {
+			s := fmt.Sprintf("EmpNo - %d, EName - %s, Salary - %.2f  ", emp.Empno, emp.Ename, emp.Salary)
+			return s
+		}
+	Lab5.go 
+		package main
+		
+		import (
+			"encoding/json"
+			"fmt"
+		)
+		
+		func main() {
+			emp1 := Emp{101, "Simple", 111.111}
+			barr, err := json.Marshal(emp1)
+			if err != nil {
+				fmt.Println("Marshaling Error ", err)
+			} else {
+				fmt.Println(string(barr))
+			}
+		
+			str := "{\"empno\":201,\"empname\":\"Complex\",\"sal\":2222.229}"
+			var emp Emp
+			err = json.Unmarshal([]byte(str), &emp)
+			if err != nil {
+				fmt.Println("UnMarshaling Error ", err)
+			}
+			fmt.Println("Unmarshalled ", emp)
+		}
+	cmd>create module and run with . 
+	Modify code to write slice of 10 emps to file (emps.json) and read from the same. 
+
 Lab4 - logs (Demo3\Lab4.go
 package main
 
