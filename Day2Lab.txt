@@ -1,5 +1,26 @@
+Lab2 - interface practise - 
+Problem Statement - Develop a small Employee Payment Processing System
+An organization has three types of employees: Permanent Employee, Contract Employee, Freelance Employee
+Each employee type has different payment calculation logic. However, all three should implement a common interface named Payment.
+Employee structure - Empno, ename, salary 
+PermanentEmp: employee+ BasicSalary, Allowance
+ContractEmp: employee+ DailyRate, DaysWorked
+FreelanceEmp: employee+ ProjectAmount
 
-Lab1 - package main
+Define an interface
+	Payment  - CalculatePayment() float32
+Implement the interface
+	Implement CalculatePayment() separately for all three employee structures.
+	Use the following formulas:
+		Permanent Employee = BasicSalary + Allowance
+		Contract Employee = DailyRate × DaysWorked
+	    Freelance Employee = ProjectAmount
+
+Write the main function
+	create 1 employee and invoke calculate method and display output
+
+Lab1 - interfaces (Demo3\Lab1.go)
+package main
 
 import "fmt"
 
