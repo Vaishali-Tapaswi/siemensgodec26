@@ -1,3 +1,38 @@
+Lab9  - channel 
+package main
+
+import (
+	"fmt"
+)
+
+func Write(ch chan string) {
+	fmt.Println("sending first ....")
+	ch <- "first"
+	fmt.Println("sent first ...., sending second")
+	ch <- "second"
+	fmt.Println("sent second ....")
+	close(ch)
+}
+func Read(ch chan string) {
+	fmt.Println("----------------Reading for the first time ")
+	for msg := range ch {
+		fmt.Println("-----------", msg)
+	}
+}
+
+func main() {
+	ch := make(chan string, 1)
+
+	go Write(ch)
+	go Read(ch)
+
+	fmt.Println("Enter a number")
+	in := 0
+	fmt.Scanln(&in)
+	fmt.Println("--------End of Main--------")
+
+}
+
 Lab8 - out of these three threads, any one which gets over first should be winner (main method)
 Lab7 - time slice 
 	package main
