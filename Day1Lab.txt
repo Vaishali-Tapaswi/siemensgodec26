@@ -1,0 +1,464 @@
+Lab17 - Asgn1.go 
+            create struct Emp (Empno, Ename, Salary)
+                print, incrSalary 
+            create struct EmpMgr - slice of Emp 
+                print (print all employee details )
+                addEmp (emp Emp ){
+                    add to slice 
+                }
+            main 
+                create 5 employees and add/print using empmgr 
+---------
+package main
+ 
+import "fmt"
+import "strconv" 
+type Emp struct {
+    Empno  int
+    Ename  string
+    Salary float64
+}
+ 
+func (emp Emp) print() {
+    fmt.Printf("Employee number: %d, name: %s, salary: %.2f\n", emp.Empno, emp.Ename, emp.Salary)
+}
+ 
+func (emp *Emp) incrSalary(percent float64) {
+    emp.Salary += emp.Salary * percent / 100
+}
+ 
+type EmpMgr struct {
+    employees []Emp
+}
+ 
+func (mgr *EmpMgr) addEmp(emp Emp) {
+    mgr.employees = append(mgr.employees, emp)
+}
+ 
+func (mgr EmpMgr) print() {
+    for _, emp := range mgr.employees {
+        emp.print()
+    }
+}
+ 
+func main() {
+    mgr := EmpMgr{}
+	for i := 1 ; i < 5;i++ {
+		str := "Name"  +  strconv.Itoa(i)
+		emp := Emp{Empno: i, Ename: str, Salary: float64(i*1000)}
+		emp.incrSalary(10)
+		mgr.addEmp(emp)
+		
+	}
+    
+    mgr.print()
+}
+
+---------
+Lab16 - Slice 
+    package main
+
+    import "fmt"
+    import "sort"
+    func main(){
+            var a [2]int
+            a[0]=100
+            a[1]=300
+
+            fmt.Println(a)
+            var strarr [2]string 
+            strarr[0]="aaa"
+            strarr[1]="bbb"
+            fmt.Println(strarr)
+
+            primes := [6]int{20, 13, 5, 47, 111, 13}
+            fmt.Println(primes)
+            fmt.Println("---------Sorted Data -------------")
+            //func Ints(x []int)
+            sort.Ints(primes[:])
+            fmt.Println(primes)
+
+            stringslice := make([]string, 0)
+            fmt.Println("StringSlice " , stringslice)  
+            fmt.Println("Len is ", len(stringslice), "cap is ", cap(stringslice))
+            stringslice  = append(stringslice, "aaa")
+            fmt.Println("Len is ", len(stringslice), "cap is ", cap(stringslice))
+            fmt.Println("StringSlice " , stringslice)  
+            stringslice  = append(stringslice, "bbbb")
+            fmt.Println("Len is ", len(stringslice), "cap is ", cap(stringslice))
+            fmt.Println("StringSlice " , stringslice) 
+            stringslice  = append(stringslice, "AAAA") 
+            fmt.Println("Len is ", len(stringslice), "cap is ", cap(stringslice))
+            fmt.Println("StringSlice " , stringslice)  
+            stringslice  = append(stringslice, "Xddd") 
+            fmt.Println("Len is ", len(stringslice), "cap is ", cap(stringslice))
+            fmt.Println("StringSlice " , stringslice)  
+            stringslice  = append(stringslice, "eeee") 
+            fmt.Println("Len is ", len(stringslice), "cap is ", cap(stringslice))
+            fmt.Println("StringSlice " , stringslice)  
+            
+        }
+
+
+Lab15 - Receiver Arguments -> methods
+    Create struct as Emp (empno  int, ename string, salary double)
+            func print(Emp e){
+                print emp details 
+            }
+            func incrSalary(accept emp and percent){
+                modify salary to incr by this percent 
+            }
+            in main {
+                create 1 emp and invoke both the function
+            }
+    package main
+    
+    import "fmt"
+    
+    type Emp struct {
+        empno  int
+        ename  string
+        salary float64
+    }
+
+    func (emp Emp) print1() { 
+        fmt.Printf("Print1 - Method - Employee number: %d, name: %s, salary: %.2f\n", emp.empno, emp.ename, emp.salary)
+    }
+    
+    func (emp *Emp) incrSalary(percent float64) {
+        emp.salary += emp.salary * percent / 100
+    }
+
+    func printEmp(emp Emp) {
+        fmt.Printf("Employee number: %d, name: %s, salary: %.2f\n", emp.empno, emp.ename, emp.salary)
+    }
+
+    func incrSalary(emp *Emp, percent float64) {
+        emp.salary += emp.salary * percent / 100
+    }
+    
+    func main() {
+        emp := Emp{empno: 101, ename: "test", salary: 50000}
+        fmt.Println("Before increase:")
+        emp.print1()
+        emp.incrSalary(5)
+    //   printEmp(emp)
+    //   incrSalary(&emp, 10)
+        fmt.Println("After 10% increase:")
+        printEmp(emp)
+    }
+
+    
+Lab14 - Structure 
+package main
+
+import "fmt"
+
+type Point struct {
+	X int 
+	Y int
+}
+
+func main(){
+	p1 := Point{0,0}
+	fmt.Println(p1)
+	p1 = Point {X:400, Y : 400}
+	fmt.Println(p1)
+	p1.X, p1.Y = 50, 40
+	fmt.Println(p1)
+	p1 = Point { X : 400}
+	fmt.Println(p1)
+}
+
+
+Lab13 - POinters (by Val/Ref)
+package main
+
+import "fmt"
+
+func modify1(no1 int, str string ) {
+	fmt.Println("modify1 - no1 - ", no1 , " str - ", str)
+	no1 += 100
+	str = str + "Modified"
+	fmt.Println("modify1 - no1 - ", no1 , " str - ", str)
+}
+func modify2(no1 *int, str *string ) {
+	fmt.Println("modify2 - no1 - ", no1 , " str - ", str)
+	*no1 += 100
+	*str = *str + "Modified"
+	fmt.Println("modify2 - no1 - ", no1 , " str - ", str)
+}
+func main(){
+	no1, str := 10, "AAA"
+	fmt.Println("Main - no1 =  ", no1 , " and str = ", str)
+	modify1(no1, str)
+	fmt.Println("Main - no1 =  ", no1 , " and str = ", str)
+	modify2(&no1, &str)
+	fmt.Println("Main - no1 =  ", no1 , " and str = ", str)
+}
+
+Lab12 - write a function called divide(str, str1 string) (int , error)
+        convert string to integer (strconv)
+        then divide 
+
+        in  main method -< accept two inputs from user, invoke divide and show result.
+
+        package main
+
+        import ("fmt"
+            "errors"
+            "strconv"
+        )
+        func divide(str1, str2 string) (int, error){
+            n1, err := strconv.Atoi(str1)
+            n2, err1 := strconv.Atoi(str2)
+            if err != nil or err1 != nil {
+                return 0, err
+            }
+            if n2 == 0 {
+                return 0, errors.New("require second args nonzero")
+            }
+            return n1/n2, nil
+        }
+
+        func main(){
+            ans, err := divide("10", "5")
+            fmt.Println("Divide of 10 and 5 is returning " , ans, err)
+            ans, err = divide("a10", "5")
+            fmt.Println("Divide of a10 and 5 is returning " , ans, err)
+            ans, err = divide("10", "a5")
+            fmt.Println("Divide of a10 and 5 is returning " , ans, err)
+            ans, err = divide("10", "0")
+            fmt.Println("Divide of a10 and 5 is returning " , ans, err)
+        }
+
+
+
+
+Lab11 - recover (generate error - panic -> )
+    package main
+
+    import "fmt"
+
+    func main(){
+        defer func() {
+            fmt.Println("in main as defer statement")
+            r := recover()
+            fmt.Println("Recover r is ", r)
+        }()
+        name, age := "", 0 
+        fmt.Print("Enter your name and Age : ")
+        n, err := fmt.Scanln(&name, &age)
+        fmt.Println("Number", n, "Error ", err)
+        fmt.Println("Your Name - ", name, " and age is ", age)
+        if age == 0 {
+            panic ("Age Zero panic ....")
+        }
+        div := 100 / age 
+        fmt.Println("Div = ", div)
+    }
+
+
+Lab10 - defer - check when is evaluated or last in first out
+    package main
+
+    import "fmt"
+
+    func print(str string) {
+        i:=3000
+        defer fmt.Println("first line of function print" , i )
+        i = 100
+        for i:=0;i<5;i++{
+            defer fmt.Println("------------", str , i)
+        }
+        fmt.Println("last line of function print")
+    }
+
+    func main(){
+        defer print("Hello")
+        print("World")
+    }
+
+Lab9 - function as output(Closure) - Lab2.go 
+    package main
+
+    import "fmt"
+
+    func Adder() (func(no int) int) {
+        sum := 0 
+        return func(no int) int {
+            sum += no
+            return sum
+        }
+    }
+    func main(){
+        addret := Adder()
+        fmt.Println("1st call ", addret(10))
+        fmt.Println("2st call ", addret(20))
+        fmt.Println("3st call ", addret(30))
+        fmt.Println("4st call ", addret(40))
+    }
+Lab8 -  function as input (Demo2\Lab1.go )
+    package main
+
+    import "fmt"
+
+    func Greeting(name string, myfn func(n string) string) string {
+        return myfn(name)
+    }
+    func Morning(name string) string {
+        return "Good Morning "+ name
+    }
+    func Evening (name string) string {
+        return "Good Evening "+ name
+    }
+    func main(){
+        fmt.Println("Greeting Returned - " , Greeting("Saloni", Morning))
+        fmt.Println("Greeting Returned - " , Greeting("Saloni", Evening))
+    }
+
+
+
+Asgn1 - Use Os.Args to print all the command line arguments and
+              print sum of string length of all the arguments
+
+Asgn2 - Print fib series of first 15 numbers
+
+Lab7 - check import os, os.Args, os.Hostname()
+        also len(array / string )
+package main
+
+import (
+	"fmt"
+	"os"
+)
+func main(){
+	if hn, err := os.Hostname(); err == nil 	{
+		fmt.Println("Host Name is ", hn)
+	} else{
+		fmt.Println("Error getting Hostname")
+	}
+	for i:=0;i<5;i++ {
+		fmt.Println("Value of ", i)
+	}
+	cnt := 2
+	for cnt < 5 {
+		fmt.Println("Value of CNT", cnt)
+		cnt++
+	}
+	fmt.Println("OS Args ", os.Args)
+	fmt.Println("OS Args ", len(os.Args[1]))
+
+}
+
+Lab5 - Write helper function to swap two string 
+    package main
+
+    import "fmt"
+
+    func swap(first, second string) (string, string) {
+        return second, first
+    }
+
+    func main() {
+        fmt.Println("Before swap  of ", "Hello", "World")
+        v1, v2 := swap("Hello", "World")
+        fmt.Println("After swap:", v1, v2)
+    }
+
+
+
+Lab4 - Write two functions add and sub and invoke from main 
+    package main
+    
+    import "fmt"
+    
+    func calc(n1, n2 int) (int, int ){
+        return n1+n2, n1-n2
+    }
+    func calc1(n1, n2 int) (multi int,  divi int ){
+        multi  = n1*n2 
+        divi = n1/n2
+        return 
+    }
+    func add(n1, n2 int) int {
+        return n1 + n2
+    }
+    func subtract(n1 int, n2 int) int {
+        return n1 - n2
+    }
+    
+    func main() {
+        a,b,c := 100, "Aaa", 5994.30
+        fmt.Println(a,b,c)
+        sum, sub := calc(100,20)
+        fmt.Println("Calc of 100 and 20 is ", sum, sub)
+        mult, div := calc1(100,20)
+        fmt.Println("Calc1 of 100 and 20 is ", mult, div)
+    
+        fmt.Println("Add of 10 and 20 is ", add(10, 20))
+        fmt.Println("Subtract of 10 and 20 is ", subtract(10, 20))
+    }
+
+
+Lab3 - functions with return 
+package main 
+
+import "fmt"
+
+func hello(str string) string{
+	return "Hello, " +  str
+}
+func add(n1 int, n2 int) int {
+	return n1+n2
+}
+func main(){
+	fmt.Println(hello("Vaishali"))
+	fmt.Println("Add of 10 and 20 is " , add(10,20))
+}
+
+Lab2 - Variable Declaration(Lab2.go)
+package main
+
+import "fmt"
+
+func main() {
+	var n1 int
+	fmt.Println("N1 = ", n1)
+	var s1 string
+	fmt.Printf("n1 is of type %T, and s1 is of type %T\n", n1, s1)
+	n1 = 1000
+	fmt.Println("N1 = ", n1)
+
+	var n2 int = 100
+	fmt.Println("N2 = ", n2)
+	var n3 = "30.0"
+	fmt.Println("N3 = ", n3)
+	fmt.Printf("N3 is of type %T\n", n3)
+	n4 := 3000
+	fmt.Println("N4 = ", n4)
+}
+
+
+Lab1 - Create a folder(C:\siemensDecGo\Demo1)
+        create a file Lab1.go 
+package main 
+
+import "fmt"
+
+func main(){
+	fmt.Println("Hello World !!")
+}
+    cmdin Demo1>go run Lab1.go (Build executable  and Run the same )
+    Errors/Problems - 
+        try changing
+             the name of package 
+             the name of main method 
+             ; after Println
+             { on next line
+             package name to fmt11 (in import )
+        
+            
+    
+Installation - https://go.dev/doc/install (Windows) + Visual Studio Code 
+    cmd>go version 
