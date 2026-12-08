@@ -4,14 +4,24 @@ package main
 import (
 	"fmt"
 	"log"
+	"os"
 )
 
 func main() {
-	fmt.Println("starting main ")
-	log.Fatal("in main method ")
-	//logger New 
-	//setOuput (Writer -> inteface )
-	// output.log with log messages
+	fmt.Println("Starting main")
+	//file, err := os.Create("output.log")
+	file, err := os.OpenFile("testlogfile.log", os.O_RDWR|os.O_CREATE|os.O_APPEND, 0666)
+
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer file.Close()
+	logger := log.New(file, "", log.LstdFlags)
+	logger.SetOutput(file)
+	logger.Printf("The printf message")
+	logger.Println("The println message")
+	logger.Print("unexpected error")
+	logger.Fatal("Logger is exited")
 }
 
 Lab3 - module 
