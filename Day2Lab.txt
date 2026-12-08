@@ -1,3 +1,58 @@
+Lab8 - out of these three threads, any one which gets over first should be winner (main method)
+Lab7 - time slice 
+	package main
+	
+	import (
+		"fmt"
+		"time"
+	)
+	
+	const count = 1500
+	
+	func print(str string) {
+		for i := 0; i < count; i++ {
+			fmt.Print(str)
+		}
+	}
+	
+	func main() {
+		go print("-")
+		go print("*")
+		go print("o")
+		//Option1 - wait for input
+		//Option2 - sleep
+		time.Sleep(1000 * time.Millisecond)
+		fmt.Println("--------End of Main--------")
+	
+	}
+
+Lab6 - goroutine first example Demo4\Lab1.go 
+	package main
+
+	import (
+		"fmt"
+	)
+	
+	const count = 5
+	
+	func print(str string) {
+		for i := 0; i < count; i++ {
+			fmt.Println(str, " ", i)
+		}
+	}
+	
+	func main() {
+		go print("hello")
+		go print("world")
+		//Option1 - wait for input
+		fmt.Println("Enter a number")
+		in := 0
+		fmt.Scanln(&in)
+		//Option2
+		fmt.Println("--------End of Main--------")
+	}
+
+
 Lab5 - create a folder Lab5-json 
 	emp.go 
 		package main
