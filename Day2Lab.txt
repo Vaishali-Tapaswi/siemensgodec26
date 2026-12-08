@@ -1,3 +1,38 @@
+Lab3 - module 
+Create a folder Lab3-properties 
+create Lab3.go 
+	package main
+	
+	import (
+		"fmt"
+	
+		"github.com/magiconair/properties"
+	)
+	
+	func main() {
+		p := properties.MustLoadFile("myconfig.properties", properties.UTF8)
+		host := p.MustGetString("host")
+		port := p.GetInt("port", 8080)
+		fmt.Println("Host  = ", host, " Port = ", port)
+	}
+cmd in Lab3-properties>go run Lab3.go 
+		-> observe mod error 
+	create module 
+		go mod init {nameofmodule}
+		go mod init demoprops
+			check go.mod file created 
+	update module 
+		go mod tidy -> check all go files for package declaration, 
+						check packages in standard/gopath - availability
+						download packages (not available)-> in GOPATH folder 
+							-> update go.mod and create go.sum 
+		go run . 
+			myconfig.properties not found, create and check 
+myconfig.properties 
+host=abc.com
+port=55
+
+
 Lab2 - interface practise - 
 Problem Statement - Develop a small Employee Payment Processing System
 An organization has three types of employees: Permanent Employee, Contract Employee, Freelance Employee
