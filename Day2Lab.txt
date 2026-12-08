@@ -18,6 +18,82 @@ Implement the interface
 
 Write the main function
 	create 1 employee and invoke calculate method and display output
+-------------
+package main
+
+import "fmt"
+
+type Payment interface {
+	calculatePayment() float32
+}
+
+type Employee struct {
+	Empno  int
+	Ename  string
+	Salary float32
+}
+
+type PermanentEmp struct {
+	Employee
+	BasicSalary float32
+	Allowance   float32
+}
+
+func (p PermanentEmp) calculatePayment() float32 {
+	fmt.Println("PermanentEmp - calculatePayment")
+	return p.BasicSalary + p.Allowance
+}
+
+type ContractEmp struct {
+	Employee
+	DailyRate  float32
+	DaysWorked int
+}
+
+func (c ContractEmp) calculatePayment() float32 {
+	fmt.Println("ContractEmp - calculatePayment")
+	return c.DailyRate * float32(c.DaysWorked)
+}
+
+type FreelanceEmp struct {
+	Employee
+	ProjectAmount float32
+}
+
+func (f FreelanceEmp) calculatePayment() float32 {
+	fmt.Println("FreelanceEmp - calculatePayment")
+	return f.ProjectAmount
+}
+
+func main() {
+	var payments []Payment
+
+	employee := PermanentEmp{
+		Empno: 1, Ename: "Emp-Perm",
+		BasicSalary: 50000,
+		Allowance:   10000,
+	}
+	payments = append(payments, employee)
+
+	contractEmployee := ContractEmp{
+		Empno: 2, Ename: "Emp-Contract",
+		DailyRate:  2000,
+		DaysWorked: 20,
+	}
+	payments = append(payments, contractEmployee)
+
+	freelanceEmployee := FreelanceEmp{
+		Empno: 3, Ename: "Emp-Freelance",
+		ProjectAmount: 75000,
+	}
+	payments = append(payments, freelanceEmployee)
+	for _, v := range payments {
+		fmt.Println(v)
+		fmt.Println("------Salary ---------", v.calculatePayment())
+	}
+
+}
+----------------
 
 Lab1 - interfaces (Demo3\Lab1.go)
 package main
