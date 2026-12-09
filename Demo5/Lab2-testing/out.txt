@@ -1,0 +1,9 @@
+mode: set
+demotest/Lab1.go:6.2,7.1 1 1
+demotest/Lab1.go:9.2,10.1 1 1
+demotest/Lab1.go:12.2,14.1 2 0
+demotest/Lab2.go:8.2,10.31 3 0
+demotest/Lab2.go:11.3,12.1 1 0
+demotest/Lab2.go:13.2,13.13 1 0
+demotest/Lab2.go:14.3,15.1 1 0
+demotest/Lab2.go:16.2,16.19 1 0
