@@ -1,3 +1,6 @@
+	sql := "insert into emptable values ($1, $2, $3)"
+	res, err := db.Exec(sql, 3, "cc",333.33)
+
 --------Copy Emp.go from Demo3\Lab5.json 
 ------Write EmpDAO.go with following methods 
 EmpDAO 
