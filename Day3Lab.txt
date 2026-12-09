@@ -1,3 +1,13 @@
+--------Copy Emp.go from Demo3\Lab5.json 
+------Write EmpDAO.go with following methods 
+EmpDAO 
+	insert(Emp) (rowsaffected, err)
+	delete(empno)(bool) -> bool - true(found, deleted), false(not found) 
+	update(Emp) (rowsaffected, err) 
+				update emptable set ename=?, salary = ?  where empno = ?
+	select() []Emp {
+	}
+------------
 Modify Lab1 to invoke 
   create table with your name - create table ??? (empno numeric primary key, ename varchar(20), salary numeric(8,2))
 
