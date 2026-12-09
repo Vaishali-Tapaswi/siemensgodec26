@@ -41,7 +41,7 @@ create Lab1.go
     func main(){
     	connstr :=loadProps()
     	fmt.Println("Connection str" , connstr)
-        db, err := sql.Open("postgres", "host=localhost dbname=pqgo")
+        db, err := sql.Open("postgres", connstr)
         if err != nil {
             fmt.Println("Error in sql.Open", err)
     		return
