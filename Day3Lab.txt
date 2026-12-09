@@ -1,3 +1,29 @@
+Lab3 - http server - create Demo5\Lab3-http
+	create Lab1.go 
+		package main
+		
+		import (
+			"io"
+			"net/http"
+			"fmt"
+		)
+		
+		func main() {
+			baseHandler := func(w http.ResponseWriter, req *http.Request) {
+				io.WriteString(w, "<h1>Index Page</h1>")
+			}
+			helloHandler := func(w http.ResponseWriter, req *http.Request) {
+				io.WriteString(w, "<h1>Hello, world!</h1>")
+				io.WriteString(w, req.Method)
+				// case - get/post/put/delete -> just send different message 
+			}
+			http.HandleFunc("/", baseHandler)
+			http.HandleFunc("/hello", helloHandler)
+			fmt.Println("Starting server on 8080")
+			http.ListenAndServe(":8080", nil)
+		}
+
+
 Lab2 - testing ext
 	go test . -cover 
 		show %age 
