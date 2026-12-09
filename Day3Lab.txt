@@ -1,3 +1,16 @@
+Modify Lab1 to invoke 
+  create table with your name - create table ??? (empno numeric primary key, ename varchar(20), salary numeric(8,2))
+
+  sql := "insert into ???? values (2,'aaa',111.22)"
+  	res, err := db.Exec(sql)
+  	if err != nil {
+          fmt.Println("Error in dbExce", err)
+  		return
+      }
+  	rowsaffected, _ := res.RowsAffected()
+  	fmt.Println("Number of rows inserted ", rowsaffected)
+  
+
 Lab1- create a folder Demo5\Lab1-db
 create dbconfig.properties 
   dbhost=
