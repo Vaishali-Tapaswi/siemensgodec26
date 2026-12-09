@@ -1,3 +1,12 @@
+Lab2 - testing ext
+	go test . -cover 
+		show %age 
+	go test . -coverprofile out.txt
+		will create out.txt 
+		
+	go tool cover -html=out.txt -o out.html
+		create out.html, check it in browser 
+
 Lab2 - Demo5\Lab2-testing 
 create Lab1.go 
 	package main 
