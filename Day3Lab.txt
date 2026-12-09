@@ -1,3 +1,4 @@
+Http Server -> GET/POST/PUT/DELETE Operation ->  json marshal(get), unmarshal(post)
 Lab3 - http server - create Demo5\Lab3-http
 	create Lab1.go 
 		package main
