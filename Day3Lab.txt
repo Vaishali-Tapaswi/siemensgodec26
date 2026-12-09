@@ -1,4 +1,78 @@
-	sql := "insert into emptable values ($1, $2, $3)"
+Lab2 - Demo5\Lab2-testing 
+create Lab1.go 
+	package main 
+
+	import "fmt"
+	
+	func hello(str string) string{
+		return "Hello, " +  str
+	}
+	func add(n1 int, n2 int) int {
+		return n1+n2
+	}
+	func main(){
+		fmt.Println(hello("Vaishali"))
+		fmt.Println("Add of 10 and 20 is " , add(10,20))
+	}
+create Lab1_test.go 
+	package main 
+	
+	import (
+		"testing"
+	)
+	func TestHello(t *testing.T) {
+		got := hello("abc")
+		want := "Hello, abc"
+	    if got != want {
+	        t.Errorf("hello('abc') = %s; want %s", got, want)
+	    }
+	}
+	func TestAdd(t *testing.T){
+		got := add(10,30)
+		want := 40
+	    if got != want {
+	        t.Errorf("add(10,30) = %d; want %d", got, want)
+	    }
+	}
+cmd>go mod init testdemo 
+cmd>go test . 
+cmd>go test . -v  
+-> modify methods and watch errors 
+
+create Lab2.go 
+	package main
+	
+	import ("fmt"
+		"errors"
+		"strconv"
+	)
+	func divide(str1, str2 string) (int, error){
+		n1, err := strconv.Atoi(str1)
+		n2, err1 := strconv.Atoi(str2)
+		if err != nil or err1 != nil {
+			return 0, err
+		}
+		if n2 == 0 {
+			return 0, errors.New("require second args nonzero")
+		}
+		return n1/n2, nil
+	}
+	
+	func main(){
+		ans, err := divide("10", "5")
+		fmt.Println("Divide of 10 and 5 is returning " , ans, err)
+		ans, err = divide("a10", "5")
+		fmt.Println("Divide of a10 and 5 is returning " , ans, err)
+		ans, err = divide("10", "a5")
+		fmt.Println("Divide of a10 and 5 is returning " , ans, err)
+		ans, err = divide("10", "0")
+		fmt.Println("Divide of a10 and 5 is returning " , ans, err)
+	}
+create Lab2_test.go 
+	4 different test case like main
+
+Lab1 - extention
+sql := "insert into emptable values ($1, $2, $3)"
 	res, err := db.Exec(sql, 3, "cc",333.33)
 
 --------Copy Emp.go from Demo3\Lab5.json 
