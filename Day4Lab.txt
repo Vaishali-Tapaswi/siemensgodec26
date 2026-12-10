@@ -1,3 +1,50 @@
+Lab3 - fiber demo 
+	create a folder Demo6\Lab3-fiber 
+Create Lab1.go 
+		package main
+		
+		import (
+		    "log"
+		
+		    "github.com/gofiber/fiber/v3"
+		)
+		
+		func main() {
+		    app := fiber.New()
+		
+		    app.Get("/", func(c fiber.Ctx) error {
+		        return c.SendString("<h1>Index Page</h1>")
+		    })
+		
+		    app.Get("/hello", func(c fiber.Ctx) error {
+		        return c.SendString("<h1>HelloWorld!!!</h1>")
+		    })
+			 app.Get("/emps", func(c fiber.Ctx) error {
+				emp1 := Emp{101, "Simple", 111.111}
+				emp2 := Emp{201, "Complex", 222.222}
+				empslice := []Emp{emp1, emp2}
+				
+		        return c.JSON(empslice)
+		    })
+		
+		    app.Post("/emps", func(c fiber.Ctx) error {
+		        var emp Emp
+		        if err := c.Bind().Body(&emp); err != nil {
+		            return fiber.NewError(fiber.StatusBadRequest, "invalid body")
+		        }
+		        return c.Status(fiber.StatusCreated).JSON(emp)
+		    })
+		
+		    log.Fatal(app.Listen(":8080"))
+		}
+cmd> create a module, invoke tidy, check .sum and .mod files to see number of dependencies 
+cmd>go run . 
+	-> test get and test post method 
+check https://docs.gofiber.io/guide/crud-and-health 
+	and write put method (just return emp object )
+			delete method (http://localhost:8080/{empid} -> just return string as "deleting empid=" + empid
+
+
 
 Lab2 - Single module - multipackage system
   create a folder demo6 and demo6\calc 
