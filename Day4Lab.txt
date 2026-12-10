@@ -1,3 +1,30 @@
+Lab4 - testing (Demo6\Lab5_testing)
+	create httpget_test.go 
+	package main
+	
+	import (
+	/*	"encoding/json"
+		"fmt"
+		"io"
+	*/
+		"net/http"
+		"testing"
+	
+	)
+	
+	func  TestGet(t *testing.T) {
+		resp, err := http.Get("http://localhost:8080/emps")
+		if err != nil {
+			t.Errorf("Get request failed %d ", resp.StatusCode)
+			return
+		}
+		defer resp.Body.Close()
+		// convert return to json and check type of object as Emp
+		
+	}
+Make sure Lab3-fiber is running 	
+-> Check post method 
+
 Lab3Soln - 
 	app.Put("/emps", func(c fiber.Ctx) error {
         var emp Emp
