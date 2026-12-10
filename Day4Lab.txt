@@ -1,3 +1,22 @@
+Lab3Soln - 
+	app.Put("/emps", func(c fiber.Ctx) error {
+        var emp Emp
+        if err := c.Bind().Body(&emp); err != nil {
+            return fiber.NewError(fiber.StatusBadRequest, "invalid body")
+        }
+        return c.Status(fiber.StatusCreated).JSON(emp)
+    })
+    app.Delete("/emps/:empno", func(c fiber.Ctx) error {
+        _, err := strconv.Atoi(c.Params("empno"))
+        if err != nil {
+            return fiber.NewError(fiber.StatusBadRequest, "invalid empno")
+        }
+        return c.SendString("<h1>HelloWorld!!!</h1>" + c.Params("empno"))
+        //return fiber.NewError(fiber.StatusNotFound, "not found")
+        //return c.SendStatus(fiber.StatusNoContent)
+    })
+
+
 Lab3 - fiber demo 
 	create a folder Demo6\Lab3-fiber 
 Create Lab1.go 
