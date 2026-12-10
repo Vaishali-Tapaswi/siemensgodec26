@@ -1,0 +1,58 @@
+Lab1 - library ref 
+  create a folder demo5, demo5\mycalclibfolder, demo5\myclient
+In demo5\mycalclibfolder, create two files add.go and sub.go 
+in demo5\myclient - create client.go 
+
+add.go 
+    package mycalclib 
+    
+    import "fmt"
+        
+    func Add(n1 int, n2 int) int {
+    	fmt.Println("in Add method ", n1, n2)
+    	return n1+n2
+    }
+sub.go 
+    package mycalclib 
+    
+    import "fmt"
+    
+    func Sub(n1 int, n2 int) int {
+    	fmt.Println("in Sub method ", n1, n2)
+    	return n1-n2
+    }
+client.go 
+  package main 
+  
+  import (
+  	"fmt"
+  	"mycalclib"
+  )
+  
+  func main(){
+  	fmt.Println("In Client Main")
+  	sum:= mycalclib.Add(10,400)
+  	fmt.Println("Sum = ", sum)
+  	sub:= mycalclib.Sub(10,400)
+  	fmt.Println("Sum = ", sub)
+  }
+cmd\demo5\mycalclibfolder>go mod init mycalclib
+cmd\demo5\mycalclibfolder>go mod tidy 
+
+cmd\demo5\myclient>go mod init myclient 
+cmd\demo5\myclient>go mod edit -replace mycalclib=../mycalclibfolder
+      -> this will not show any error 
+cmd\demo5\myclient>go mod tidy 
+      -> will check for lib 
+cmd\demo5\myclient>go run . 
+for linux 
+  set GOOS=linux
+  go build . 
+for window 
+  set GOOS=windows
+  go build . 
+
+
+
+
+
