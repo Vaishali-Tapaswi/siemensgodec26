@@ -1,52 +1,110 @@
 Lab5 - HTTP Testing 
 --------------------- Api_test.go---------------
 
+
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+	"os"
+	"strings"
+	"testing"
+)
+
 func TestEmployeeAPI(t *testing.T) {
+
 	file, err := os.ReadFile("testcases.json")
 	if err != nil {
 		t.Fatal("Cannot read testcases.json:", err)
 	}
+
 	var testData TestData
+
 	if err := json.Unmarshal(file, &testData); err != nil {
 		t.Fatal("Invalid JSON:", err)
 	}
 
+	// HTTP client
+	client := &http.Client{}
+
 	for _, tc := range testData.Tests {
+
 		t.Run(tc.Name, func(t *testing.T) {
-			req := httptest.NewRequest(tc.Method, tc.URL, bytes.NewBufferString(tc.Input.Body))
+
+			// Create actual HTTP request
+			req, err := http.NewRequest(
+				tc.Method,
+				tc.URL,
+				bytes.NewBufferString(tc.Input.Body),
+			)
+
+			if err != nil {
+				t.Fatal("Request creation error:", err)
+			}
+
 			for key, value := range tc.Input.Headers {
 				req.Header.Set(key, value)
 			}
 
-			fmt.Println("INPUT METHOD:", tc.Method)
+			fmt.Println("\nINPUT METHOD:", tc.Method)
 			fmt.Println("INPUT URL:", tc.URL)
 			fmt.Println("INPUT HEADERS:", req.Header)
 			fmt.Println("INPUT BODY:", tc.Input.Body)
 
-			
+			// Execute request against running server
+			resp, err := client.Do(req)
+
+			if err != nil {
+				t.Fatal("HTTP request error:", err)
+			}
 			defer resp.Body.Close()
+
+			// Read actual response
 			body, err := io.ReadAll(resp.Body)
+
 			if err != nil {
 				t.Fatal("Response read error:", err)
 			}
 
 			fmt.Println("OUTPUT STATUS:", resp.StatusCode)
 			fmt.Println("OUTPUT HEADERS:")
+
 			for key, values := range resp.Header {
 				fmt.Printf("  %s: %s\n", key, strings.Join(values, ", "))
 			}
+
 			fmt.Println("OUTPUT BODY:", string(body))
 
+			// Validate status
 			if resp.StatusCode != tc.Output.Status {
-				t.Errorf("status mismatch: expected %d, got %d", tc.Output.Status, resp.StatusCode)
+				t.Errorf(
+					"status mismatch: expected %d, got %d",
+					tc.Output.Status, resp.StatusCode,
+				)
 			}
+
+			// Validate headers
 			for key, expected := range tc.Output.Headers {
 				if !strings.Contains(resp.Header.Get(key), expected) {
-					t.Errorf("header %s mismatch: expected %q, got %q", key, expected, resp.Header.Get(key))
+					t.Errorf(
+						"header %s mismatch: expected %q, got %q",
+						key, expected, resp.Header.Get(key),
+					)
 				}
 			}
-			if strings.TrimSpace(string(body)) != strings.TrimSpace(tc.Output.Body) {
-				t.Errorf("body mismatch: expected %q, got %q", tc.Output.Body, string(body))
+
+			// Validate body
+			if strings.TrimSpace(string(body)) !=
+				strings.TrimSpace(tc.Output.Body) {
+
+				t.Errorf(
+					"body mismatch: expected %q, got %q",
+					tc.Output.Body, string(body),
+				)
 			}
 		})
 	}
