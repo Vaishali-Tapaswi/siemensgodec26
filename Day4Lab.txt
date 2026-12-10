@@ -1,4 +1,27 @@
-Lab1 - library ref 
+
+Lab2 - Single module - multipackage system
+  create a folder demo6 and demo6\calc 
+Create two files add.go and sub.go in calc, change package to calc 
+create demo6\main.go 
+package main 
+
+import (
+	"fmt"
+	"mydemo/calc"
+)
+
+func main(){
+	fmt.Println("In Client Main")
+	sum:= calc.Add(10,400)
+	fmt.Println("Sum = ", sum)
+	sub:= calc.Sub(10,400)
+	fmt.Println("Sum = ", sub)
+}
+cmd>go mod init mydemo
+cmd>go run . 
+
+
+Lab1 - library ref (MultiModule
   create a folder demo5, demo5\mycalclibfolder, demo5\myclient
 In demo5\mycalclibfolder, create two files add.go and sub.go 
 in demo5\myclient - create client.go 
